@@ -1,0 +1,46 @@
+<div class="header">
+    <h2>Courses</h2>
+    <div>
+        <span>{{ auth.getName() }} ({{ auth.getRole() }})</span>
+        <button id="logoutBtn" ng-click="logout()">Logout</button>
+    </div>
+</div>
+
+<p class="error" ng-if="error">{{ error }}</p>
+
+<!-- Teacher only -->
+<form ng-if="isTeacher" ng-submit="save()" novalidate>
+    <h3>{{ editing ? 'Edit course' : 'Add course' }}</h3>
+    <label>Title</label>
+    <input id="title" type="text" ng-model="form.title" required />
+    <label>Description</label>
+    <input id="description" type="text" ng-model="form.description" />
+    <label>Credits (1-10)</label>
+    <input id="credits" type="number" min="1" max="10" ng-model="form.credits" required />
+    <button id="saveBtn" type="submit">{{ editing ? 'Update' : 'Add' }}</button>
+    <button id="cancelBtn" type="button" ng-if="editing" ng-click="reset()">Cancel</button>
+</form>
+
+<p ng-if="!isTeacher">You have read-only access.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Credits</th>
+            <th ng-if="isTeacher">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr ng-repeat="c in courses">
+            <td>{{ c.title }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.credits }}</td>
+            <td ng-if="isTeacher">
+                <button class="editBtn" ng-click="edit(c)">Edit</button>
+                <button class="deleteBtn" ng-click="remove(c.id)">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>

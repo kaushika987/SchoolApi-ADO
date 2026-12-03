@@ -1,0 +1,20 @@
+<h2>Register</h2>
+<form ng-submit="register()" novalidate>
+    <label>Name</label>
+    <input id="name" type="text" ng-model="model.name" required />
+    <label>Date of Birth</label>
+    <input id="dob" type="date" ng-model="model.dob" required />
+    <label>Designation</label>
+    <select id="designation" ng-model="model.designation">
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+    </select>
+    <label>Email</label>
+    <input id="email" type="email" ng-model="model.email" required />
+    <label>Password (min 6 characters)</label>
+    <input id="password" type="password" ng-model="model.password" required />
+    <button id="registerBtn" type="submit">Register</button>
+</form>
+<p class="error" ng-if="error">{{ error }}</p>
+<p class="success" ng-if="success">{{ success }}</p>
+<p><a href="#!/login">Back to login</a></p>
